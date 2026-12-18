@@ -1,0 +1,6 @@
+.env
+.git
+*.db
+__pycache__
+results
+reports

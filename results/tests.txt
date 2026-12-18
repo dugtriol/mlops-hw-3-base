@@ -1,0 +1,98 @@
+python3 tools/validate_data.py
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+python3 -m unittest -v
+test_acl (test_api.Tests.test_acl) ... ok
+test_combined_plan (test_api.Tests.test_combined_plan) ... localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /trace HTTP/1.0" 200 -
+ok
+test_conflict (test_api.Tests.test_conflict) ... localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 409 -
+localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+ok
+test_errors (test_api.Tests.test_errors) ... localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+ok
+test_injection (test_api.Tests.test_injection) ... localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /trace HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /trace HTTP/1.0" 200 -
+ok
+test_limit_citations (test_api.Tests.test_limit_citations) ... ok
+test_lost (test_api.Tests.test_lost) ... localhost - - [18/Dec/2026 12:33:09] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 409 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 409 -
+localhost - - [18/Dec/2026 12:33:09] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 409 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 409 -
+ok
+test_memory (test_api.Tests.test_memory) ... localhost - - [18/Dec/2026 12:33:09] "POST /memory HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /memory HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /memory HTTP/1.0" 200 -
+ok
+test_no_retry_partial (test_api.Tests.test_no_retry_partial) ... ok
+test_planner_contract (test_api.Tests.test_planner_contract) ... localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /trace HTTP/1.0" 200 -
+ok
+test_rag (test_api.Tests.test_rag) ... ok
+test_scenario_runner (test_api.Tests.test_scenario_runner) ... localhost - - [18/Dec/2026 12:33:09] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /trace HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:09] "POST /confirm HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /confirm HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /audit HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /audit HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /audit HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /audit HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /trace HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /confirm HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /confirm HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /audit HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /audit HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /audit HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /audit HTTP/1.0" 200 -
+ok
+test_schema (test_api.Tests.test_schema) ... ok
+test_stream (test_api.Tests.test_stream) ... localhost - - [18/Dec/2026 12:33:10] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] code 429, message Too Many Requests
+localhost - - [18/Dec/2026 12:33:10] "POST /api/chat HTTP/1.0" 429 -
+localhost - - [18/Dec/2026 12:33:10] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST / HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] code 503, message Service Unavailable
+localhost - - [18/Dec/2026 12:33:10] "POST /api/chat HTTP/1.0" 503 -
+localhost - - [18/Dec/2026 12:33:10] "POST /api/chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /trace HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /chat HTTP/1.0" 200 -
+localhost - - [18/Dec/2026 12:33:10] "POST /chat HTTP/1.0" 409 -
+ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.153s
+
+OK

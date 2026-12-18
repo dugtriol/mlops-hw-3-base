@@ -1,0 +1,60 @@
+name: nimbus-hw3
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASS:?run make env}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  domain:
+    build: .
+    command: python api.py domain
+    environment: &env
+      DATABASE_URL: postgresql://postgres:${DB_PASS}@db/postgres
+      TOKENS: ${TOKENS}
+      TOOLS_URL: http://domain:8001
+      LLM: http://host.docker.internal:11434
+      CONFIG: ${CONFIG:-baseline}
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as h; h.urlopen('http://localhost:8001/health')"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    environment: *env
+    ports: ["127.0.0.1:8000:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: [./results:/app/results]
+    depends_on:
+      domain: {condition: service_healthy}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import http.client, json, sys
+          conn = http.client.HTTPConnection("127.0.0.1", 8000, timeout=9)
+          conn.request("GET", "/health")
+          response = conn.getresponse()
+          data = json.load(response)
+          ok = response.status == 200 or (response.status == 503 and data.get("chunks") == 0)
+          sys.exit(0 if ok and data.get("tools") is True else 1)
+      interval: 10s
+      timeout: 12s
+      start_period: 5s
+      retries: 6
+  viewer:
+    build: .
+    command: python viewer.py
+    environment: *env
+    ports: ["127.0.0.1:8085:8085"]
+    depends_on: [app]
+volumes:
+  pg:

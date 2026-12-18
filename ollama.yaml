@@ -1,0 +1,12 @@
+services:
+  app:
+    environment:
+      LLM: http://ollama:11434
+  ollama:
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    image: ollama/ollama:0.6.8
+    volumes: [models:/root/.ollama]
+volumes:
+  models:
